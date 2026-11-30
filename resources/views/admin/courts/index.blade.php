@@ -15,7 +15,7 @@
             <tr>
                 <td><a href="{{ route('admin.courts.show', $court) }}">{{ $court->name }}</a></td>
                 <td>Rp {{ number_format((float) $court->price_per_hour, 0, ',', '.') }}</td>
-                <td><span class="badge text-bg-secondary">{{ ucfirst($court->status) }}</span></td>
+                <td><span class="badge bg-secondary">{{ ucfirst($court->status) }}</span></td>
                 <td>{{ $court->operating_hours_count }}</td>
                 <td>{{ $court->bookings_count }}</td>
                 <td class="text-end text-nowrap">

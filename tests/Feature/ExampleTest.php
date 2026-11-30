@@ -14,6 +14,8 @@ class ExampleTest extends TestCase
     {
         $response = $this->get('/login');
 
-        $response->assertOk();
+        $response->assertOk()
+            ->assertSee('id="layoutAuthentication"', false)
+            ->assertSee('templateBoolock/dist/css/styles.css', false);
     }
 }

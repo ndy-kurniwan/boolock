@@ -4,35 +4,42 @@
 
 @section('content')
 <div class="row justify-content-center">
-    <div class="col-md-7 col-lg-6">
-        <div class="card border-0 shadow-sm">
-            <div class="card-body p-4 p-md-5">
-                <h1 class="h3 mb-4">Buat akun customer</h1>
+    <div class="col-lg-7">
+        <div class="card shadow-lg border-0 rounded-lg mt-5">
+            <div class="card-header">
+                <h1 class="text-center fw-light my-4 h3">Buat akun customer</h1>
+            </div>
+            <div class="card-body">
                 <form method="POST" action="{{ route('register.store') }}">
                     @csrf
-                    <div class="mb-3">
-                        <label class="form-label" for="name">Nama</label>
-                        <input class="form-control" id="name" name="name" value="{{ old('name') }}" maxlength="100" autocomplete="name" required autofocus>
+                    <div class="form-floating mb-3">
+                        <input class="form-control" id="name" name="name" value="{{ old('name') }}" maxlength="100" placeholder="Nama lengkap" autocomplete="name" required autofocus>
+                        <label for="name">Nama</label>
                     </div>
-                    <div class="mb-3">
-                        <label class="form-label" for="email">Email</label>
-                        <input class="form-control" id="email" name="email" type="email" value="{{ old('email') }}" maxlength="150" autocomplete="email" required>
+                    <div class="form-floating mb-3">
+                        <input class="form-control" id="email" name="email" type="email" value="{{ old('email') }}" maxlength="150" placeholder="nama@contoh.com" autocomplete="email" required>
+                        <label for="email">Email</label>
                     </div>
-                    <div class="mb-3">
-                        <label class="form-label" for="phone">Nomor telepon <span class="text-secondary">(opsional)</span></label>
-                        <input class="form-control" id="phone" name="phone" type="tel" value="{{ old('phone') }}" maxlength="20" autocomplete="tel">
+                    <div class="form-floating mb-3">
+                        <input class="form-control" id="phone" name="phone" type="tel" value="{{ old('phone') }}" maxlength="20" placeholder="Nomor telepon" autocomplete="tel">
+                        <label for="phone">Nomor telepon (opsional)</label>
                     </div>
-                    <div class="mb-3">
-                        <label class="form-label" for="password">Password</label>
-                        <input class="form-control" id="password" name="password" type="password" minlength="8" autocomplete="new-password" required>
+                    <div class="form-floating mb-3">
+                        <input class="form-control" id="password" name="password" type="password" minlength="8" placeholder="Password" autocomplete="new-password" required>
+                        <label for="password">Password</label>
                     </div>
-                    <div class="mb-4">
-                        <label class="form-label" for="password_confirmation">Ulangi password</label>
-                        <input class="form-control" id="password_confirmation" name="password_confirmation" type="password" minlength="8" autocomplete="new-password" required>
+                    <div class="form-floating mb-4">
+                        <input class="form-control" id="password_confirmation" name="password_confirmation" type="password" minlength="8" placeholder="Ulangi password" autocomplete="new-password" required>
+                        <label for="password_confirmation">Ulangi password</label>
                     </div>
-                    <button class="btn btn-primary w-100" type="submit">Daftar</button>
+                    <div class="d-flex align-items-center justify-content-between mt-4 mb-0">
+                        <a class="small" href="{{ route('login') }}">Sudah punya akun? Masuk</a>
+                        <button class="btn btn-primary" type="submit">Daftar</button>
+                    </div>
                 </form>
-                <p class="text-center text-secondary mt-4 mb-0">Sudah punya akun? <a href="{{ route('login') }}">Masuk</a></p>
+            </div>
+            <div class="card-footer text-center py-3">
+                <div class="small">Pendaftaran hanya membuat akun customer.</div>
             </div>
         </div>
     </div>

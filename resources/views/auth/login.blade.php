@@ -4,27 +4,34 @@
 
 @section('content')
 <div class="row justify-content-center">
-    <div class="col-md-6 col-lg-5">
-        <div class="card border-0 shadow-sm">
-            <div class="card-body p-4 p-md-5">
-                <h1 class="h3 mb-4">Masuk ke Boolock</h1>
+    <div class="col-lg-5">
+        <div class="card shadow-lg border-0 rounded-lg mt-5">
+            <div class="card-header">
+                <h1 class="text-center fw-light my-4 h3">Masuk ke Boolock</h1>
+            </div>
+            <div class="card-body">
                 <form method="POST" action="{{ route('login.store') }}">
                     @csrf
-                    <div class="mb-3">
-                        <label class="form-label" for="email">Email</label>
-                        <input class="form-control" id="email" name="email" type="email" value="{{ old('email') }}" autocomplete="email" required autofocus>
+                    <div class="form-floating mb-3">
+                        <input class="form-control" id="email" name="email" type="email" value="{{ old('email') }}" placeholder="nama@contoh.com" autocomplete="email" required autofocus>
+                        <label for="email">Email</label>
                     </div>
-                    <div class="mb-3">
-                        <label class="form-label" for="password">Password</label>
-                        <input class="form-control" id="password" name="password" type="password" autocomplete="current-password" required>
+                    <div class="form-floating mb-3">
+                        <input class="form-control" id="password" name="password" type="password" placeholder="Password" autocomplete="current-password" required>
+                        <label for="password">Password</label>
                     </div>
-                    <div class="form-check mb-4">
+                    <div class="form-check mb-3">
                         <input class="form-check-input" id="remember" name="remember" type="checkbox" value="1">
                         <label class="form-check-label" for="remember">Ingat saya</label>
                     </div>
-                    <button class="btn btn-primary w-100" type="submit">Masuk</button>
+                    <div class="d-flex align-items-center justify-content-between mt-4 mb-0">
+                        <a class="small" href="{{ route('register') }}">Daftar sebagai customer</a>
+                        <button class="btn btn-primary" type="submit">Masuk</button>
+                    </div>
                 </form>
-                <p class="text-center text-secondary mt-4 mb-0">Belum punya akun? <a href="{{ route('register') }}">Daftar sebagai customer</a></p>
+            </div>
+            <div class="card-footer text-center py-3">
+                <div class="small">Belum punya akun? <a href="{{ route('register') }}">Daftar sekarang</a></div>
             </div>
         </div>
     </div>

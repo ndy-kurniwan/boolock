@@ -10,6 +10,10 @@ Aplikasi pemesanan lapangan olahraga berbasis Laravel 13, Bootstrap 5, dan MySQL
 - Customer dapat membuat booking, mengirim bukti pembayaran, dan memberi ulasan.
 - Validasi jadwal dan harga booking dilakukan di server.
 
+## Template tampilan
+
+Dashboard admin/customer dan halaman autentikasi menggunakan SB Admin v7.0.4 dari Start Bootstrap. Aset runtime berada di `public/templateBoolock/dist`; lisensinya MIT dan disertakan dalam folder template.
+
 ## Persiapan lokal
 
 Persyaratan: PHP 8.3+, Composer, Node.js/npm, dan MySQL.

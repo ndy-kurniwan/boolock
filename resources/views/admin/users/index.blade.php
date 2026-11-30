@@ -13,7 +13,7 @@
             <tr>
                 <td><a href="{{ route('admin.users.show', $user) }}">{{ $user->name }}</a></td>
                 <td>{{ $user->email }}</td><td>{{ $user->phone ?: '—' }}</td>
-                <td><span class="badge text-bg-{{ $user->role === 'admin' ? 'primary' : 'secondary' }}">{{ ucfirst($user->role) }}</span></td>
+                <td><span @class(['badge', 'bg-primary' => $user->role === 'admin', 'bg-secondary' => $user->role !== 'admin'])>{{ ucfirst($user->role) }}</span></td>
                 <td class="text-end text-nowrap">
                     <a class="btn btn-sm btn-outline-primary" href="{{ route('admin.users.edit', $user) }}">Ubah</a>
                     <form class="d-inline" method="POST" action="{{ route('admin.users.destroy', $user) }}" onsubmit="return confirm('Hapus akun ini?')">

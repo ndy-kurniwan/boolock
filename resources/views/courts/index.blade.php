@@ -12,15 +12,15 @@
         <div class="col-md-6 col-xl-4">
             <div class="card h-100 border-0 shadow-sm">
                 @if ($court->image)
-                    <img class="card-img-top object-fit-cover" src="{{ asset('storage/'.$court->image) }}" alt="{{ $court->name }}" style="height: 210px">
+                    <img class="card-img-top" src="{{ asset('storage/'.$court->image) }}" alt="{{ $court->name }}" style="height: 210px; object-fit: cover">
                 @else
-                    <div class="bg-primary-subtle d-flex align-items-center justify-content-center text-primary" style="height: 210px"><span class="h4 mb-0">Boolock Court</span></div>
+                    <div class="bg-light d-flex align-items-center justify-content-center text-primary" style="height: 210px"><span class="h4 mb-0">Boolock Court</span></div>
                 @endif
                 <div class="card-body d-flex flex-column">
                     <div class="d-flex justify-content-between gap-2">
                         <h2 class="h5">{{ $court->name }}</h2>
                         @if ($court->reviews_avg_rating)
-                            <span class="badge text-bg-warning align-self-start">★ {{ number_format($court->reviews_avg_rating, 1) }}</span>
+                            <span class="badge bg-warning text-dark align-self-start">★ {{ number_format($court->reviews_avg_rating, 1) }}</span>
                         @endif
                     </div>
                     <p class="text-secondary flex-grow-1">{{ \Illuminate\Support\Str::limit($court->description, 110) }}</p>

@@ -7,9 +7,9 @@
 <div class="row g-4 mt-1">
     <div class="col-lg-7">
         @if ($court->image)
-            <img class="img-fluid rounded-3 shadow-sm w-100 object-fit-cover" src="{{ asset('storage/'.$court->image) }}" alt="{{ $court->name }}" style="max-height: 430px">
+            <img class="img-fluid rounded-3 shadow-sm w-100" src="{{ asset('storage/'.$court->image) }}" alt="{{ $court->name }}" style="max-height: 430px; object-fit: cover">
         @else
-            <div class="rounded-3 bg-primary-subtle d-flex align-items-center justify-content-center text-primary" style="height: 340px"><span class="h3">Boolock Court</span></div>
+            <div class="rounded-3 bg-light d-flex align-items-center justify-content-center text-primary" style="height: 340px"><span class="h3">Boolock Court</span></div>
         @endif
         <div class="mt-4">
             <h1 class="h2">{{ $court->name }}</h1>

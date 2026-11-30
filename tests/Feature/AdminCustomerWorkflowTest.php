@@ -166,7 +166,9 @@ class AdminCustomerWorkflowTest extends ApplicationTestCase
         $this->actingAs($admin)
             ->get(route('admin.users.index'))
             ->assertOk()
-            ->assertSee('Akun pengguna');
+            ->assertSee('Akun pengguna')
+            ->assertSee('id="layoutSidenav"', false)
+            ->assertSee('templateBoolock/dist/css/styles.css', false);
     }
 
     public function test_admin_can_create_a_court(): void
@@ -216,6 +218,7 @@ class AdminCustomerWorkflowTest extends ApplicationTestCase
         $this->assertAuthenticatedAs($user);
         $this->get(route('customer.dashboard'))
             ->assertOk()
+            ->assertSee('id="layoutSidenav"', false)
             ->assertSee('Keluar')
             ->assertSee(route('logout'), false)
             ->assertSee('method="POST"', false);

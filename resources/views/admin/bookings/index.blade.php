@@ -8,7 +8,7 @@
     @forelse ($bookings as $booking)
         <tr><td><a href="{{ route('admin.bookings.show', $booking) }}">{{ $booking->booking_code }}</a></td><td>{{ $booking->user->name }}</td><td>{{ $booking->court->name }}</td>
             <td>{{ $booking->booking_date->format('d M Y') }}<br><span class="text-secondary">{{ substr($booking->start_time, 0, 5) }}–{{ substr($booking->end_time, 0, 5) }}</span></td>
-            <td>Rp {{ number_format((float) $booking->total_price, 0, ',', '.') }}</td><td><span class="badge text-bg-secondary">{{ ucfirst($booking->status) }}</span></td>
+            <td>Rp {{ number_format((float) $booking->total_price, 0, ',', '.') }}</td><td><span class="badge bg-secondary">{{ ucfirst($booking->status) }}</span></td>
             <td><a class="btn btn-sm btn-outline-primary" href="{{ route('admin.bookings.edit', $booking) }}">Ubah</a></td></tr>
     @empty
         <tr><td class="text-center text-secondary py-4" colspan="7">Belum ada pemesanan.</td></tr>
